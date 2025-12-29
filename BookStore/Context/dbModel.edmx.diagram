@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="551f2c34859b442b92fb07a52234a716" Name="Diagram1" ZoomLevel="55">
+        <EntityTypeShape EntityType="bookstoreModel.KhachHang" Width="1.5" PointX="10.25" PointY="3.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="bookstoreModel.NoiDungSach" Width="1.5" PointX="7.125" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="bookstoreModel.Sach" Width="1.5" PointX="5.25" PointY="1.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="bookstoreModel.sysdiagram" Width="1.5" PointX="18.875" PointY="17" IsExpanded="true" />
+        <EntityTypeShape EntityType="bookstoreModel.TheLoaiCon" Width="1.5" PointX="3" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="bookstoreModel.TheLoaiGoc" Width="1.5" PointX="0.75" PointY="2.625" IsExpanded="true" />
+        <AssociationConnector Association="bookstoreModel.FK__NoiDungSa__maSac__08B54D69" ManuallyRouted="false" />
+        <AssociationConnector Association="bookstoreModel.FK__Sach__maTheLoai__0B91BA14" ManuallyRouted="false" />
+        <AssociationConnector Association="bookstoreModel.FK__TheLoaiCo__maThe__4D94879B" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="bookstoreModel.Order" Width="1.5" PointX="7.5" PointY="6.5" />
+        <EntityTypeShape EntityType="bookstoreModel.OrderDetail" Width="1.5" PointX="7.5" PointY="3" />
+        <AssociationConnector Association="bookstoreModel.FK_Order_UserId" />
+        <AssociationConnector Association="bookstoreModel.FK_OrderDetail_OrderId" />
+        <AssociationConnector Association="bookstoreModel.FK_OrderDetail_ProductID" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

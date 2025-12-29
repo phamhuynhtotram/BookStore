@@ -1,0 +1,202 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="bookstoreModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="KhachHang">
+    <Key>
+      <PropertyRef Name="maKhachHang" />
+    </Key>
+    <Property Name="maKhachHang" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="tenKhachHang" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="diaChi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="soDienThoai" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="matKhau" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="isAdmin" Type="Byte" />
+    <NavigationProperty Name="Orders" Relationship="bookstoreModel.FK_Order_UserId" FromRole="KhachHang" ToRole="Order" />
+  </EntityType>
+  <EntityType Name="NoiDungSach">
+    <Key>
+      <PropertyRef Name="maSach" />
+    </Key>
+    <Property Name="maSach" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="noiDung" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Sach" Relationship="Self.FK__NoiDungSa__maSac__08B54D69" FromRole="NoiDungSach" ToRole="Sach" />
+  </EntityType>
+  <EntityType Name="Sach">
+    <Key>
+      <PropertyRef Name="maSach" />
+    </Key>
+    <Property Name="maSach" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="tenSach" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="tacGia" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="maTheLoai" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="hinhThucBia" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="soTrang" Type="Int32" />
+    <Property Name="giaSach" Type="Decimal" Precision="18" Scale="3" />
+    <Property Name="nhaXuatBan" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ngayXuatBan" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="khuyenMai" Type="Int32" />
+    <Property Name="tenAnh" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="NoiDungSach" Relationship="Self.FK__NoiDungSa__maSac__08B54D69" FromRole="Sach" ToRole="NoiDungSach" />
+    <NavigationProperty Name="TheLoaiCon" Relationship="Self.FK__Sach__maTheLoai__0B91BA14" FromRole="Sach" ToRole="TheLoaiCon" />
+    <NavigationProperty Name="OrderDetails" Relationship="bookstoreModel.FK_OrderDetail_ProductID" FromRole="Sach" ToRole="OrderDetail" />
+  </EntityType>
+  <EntityType Name="sysdiagram">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="principal_id" Type="Int32" Nullable="false" />
+    <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="version" Type="Int32" />
+    <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+  </EntityType>
+  <EntityType Name="TheLoaiCon">
+    <Key>
+      <PropertyRef Name="maTheLoaiCon" />
+    </Key>
+    <Property Name="maTheLoaiCon" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="tenTheLoaiCon" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="maTheLoaiGoc" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Saches" Relationship="Self.FK__Sach__maTheLoai__0B91BA14" FromRole="TheLoaiCon" ToRole="Sach" />
+    <NavigationProperty Name="TheLoaiGoc" Relationship="Self.FK__TheLoaiCo__maThe__4D94879B" FromRole="TheLoaiCon" ToRole="TheLoaiGoc" />
+  </EntityType>
+  <EntityType Name="TheLoaiGoc">
+    <Key>
+      <PropertyRef Name="maTheLoai" />
+    </Key>
+    <Property Name="maTheLoai" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="tenTheLoaiGoc" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="tenAnh" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="TheLoaiCons" Relationship="Self.FK__TheLoaiCo__maThe__4D94879B" FromRole="TheLoaiGoc" ToRole="TheLoaiCon" />
+  </EntityType>
+  <Association Name="FK__NoiDungSa__maSac__08B54D69">
+    <End Role="Sach" Type="Self.Sach" Multiplicity="1" />
+    <End Role="NoiDungSach" Type="Self.NoiDungSach" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="Sach">
+        <PropertyRef Name="maSach" />
+      </Principal>
+      <Dependent Role="NoiDungSach">
+        <PropertyRef Name="maSach" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Sach__maTheLoai__0B91BA14">
+    <End Role="TheLoaiCon" Type="Self.TheLoaiCon" Multiplicity="0..1" />
+    <End Role="Sach" Type="Self.Sach" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TheLoaiCon">
+        <PropertyRef Name="maTheLoaiCon" />
+      </Principal>
+      <Dependent Role="Sach">
+        <PropertyRef Name="maTheLoai" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__TheLoaiCo__maThe__4D94879B">
+    <End Role="TheLoaiGoc" Type="Self.TheLoaiGoc" Multiplicity="0..1" />
+    <End Role="TheLoaiCon" Type="Self.TheLoaiCon" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TheLoaiGoc">
+        <PropertyRef Name="maTheLoai" />
+      </Principal>
+      <Dependent Role="TheLoaiCon">
+        <PropertyRef Name="maTheLoaiGoc" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="bookstoreEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="KhachHangs" EntityType="Self.KhachHang" />
+    <EntitySet Name="NoiDungSaches" EntityType="Self.NoiDungSach" />
+    <EntitySet Name="Saches" EntityType="Self.Sach" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagram" />
+    <EntitySet Name="TheLoaiCons" EntityType="Self.TheLoaiCon" />
+    <EntitySet Name="TheLoaiGocs" EntityType="Self.TheLoaiGoc" />
+    <AssociationSet Name="FK__NoiDungSa__maSac__08B54D69" Association="Self.FK__NoiDungSa__maSac__08B54D69">
+      <End Role="Sach" EntitySet="Saches" />
+      <End Role="NoiDungSach" EntitySet="NoiDungSaches" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Sach__maTheLoai__0B91BA14" Association="Self.FK__Sach__maTheLoai__0B91BA14">
+      <End Role="TheLoaiCon" EntitySet="TheLoaiCons" />
+      <End Role="Sach" EntitySet="Saches" />
+    </AssociationSet>
+    <AssociationSet Name="FK__TheLoaiCo__maThe__4D94879B" Association="Self.FK__TheLoaiCo__maThe__4D94879B">
+      <End Role="TheLoaiGoc" EntitySet="TheLoaiGocs" />
+      <End Role="TheLoaiCon" EntitySet="TheLoaiCons" />
+    </AssociationSet>
+    <EntitySet Name="Orders" EntityType="bookstoreModel.Order" />
+    <EntitySet Name="OrderDetails" EntityType="bookstoreModel.OrderDetail" />
+    <AssociationSet Name="FK_Order_UserId" Association="bookstoreModel.FK_Order_UserId">
+      <End Role="KhachHang" EntitySet="KhachHangs" />
+      <End Role="Order" EntitySet="Orders" />
+    </AssociationSet>
+    <AssociationSet Name="FK_OrderDetail_OrderId" Association="bookstoreModel.FK_OrderDetail_OrderId">
+      <End Role="Order" EntitySet="Orders" />
+      <End Role="OrderDetail" EntitySet="OrderDetails" />
+    </AssociationSet>
+    <AssociationSet Name="FK_OrderDetail_ProductID" Association="bookstoreModel.FK_OrderDetail_ProductID">
+      <End Role="Sach" EntitySet="Saches" />
+      <End Role="OrderDetail" EntitySet="OrderDetails" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="Order">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="UserId" Type="Int32" />
+    <Property Name="Status" Type="Int32" />
+    <Property Name="CreatedOnUtc" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="KhachHang" Relationship="bookstoreModel.FK_Order_UserId" FromRole="Order" ToRole="KhachHang" />
+    <NavigationProperty Name="OrderDetails" Relationship="bookstoreModel.FK_OrderDetail_OrderId" FromRole="Order" ToRole="OrderDetail" />
+  </EntityType>
+  <EntityType Name="OrderDetail">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="OrderId" Type="Int32" />
+    <Property Name="UserId" Type="Int32" />
+    <Property Name="ProductID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Quantity" Type="Int32" />
+    <NavigationProperty Name="Order" Relationship="bookstoreModel.FK_OrderDetail_OrderId" FromRole="OrderDetail" ToRole="Order" />
+    <NavigationProperty Name="Sach" Relationship="bookstoreModel.FK_OrderDetail_ProductID" FromRole="OrderDetail" ToRole="Sach" />
+  </EntityType>
+  <Association Name="FK_Order_UserId">
+    <End Type="bookstoreModel.KhachHang" Role="KhachHang" Multiplicity="0..1" />
+    <End Type="bookstoreModel.Order" Role="Order" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KhachHang">
+        <PropertyRef Name="maKhachHang" />
+      </Principal>
+      <Dependent Role="Order">
+        <PropertyRef Name="UserId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_OrderDetail_OrderId">
+    <End Type="bookstoreModel.Order" Role="Order" Multiplicity="0..1" />
+    <End Type="bookstoreModel.OrderDetail" Role="OrderDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Order">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="OrderDetail">
+        <PropertyRef Name="OrderId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_OrderDetail_ProductID">
+    <End Type="bookstoreModel.Sach" Role="Sach" Multiplicity="0..1" />
+    <End Type="bookstoreModel.OrderDetail" Role="OrderDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Sach">
+        <PropertyRef Name="maSach" />
+      </Principal>
+      <Dependent Role="OrderDetail">
+        <PropertyRef Name="ProductID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>
